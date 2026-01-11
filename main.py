@@ -104,7 +104,6 @@ def draw_graph():
             x_mse.append(i * (150 / len(mse_history)))
             y_mse.append((val / max_mse_scaling) * 150)
         plt.plot(x_mse, y_mse, color='red', linewidth=1)
-    plt.draw()
     plt.pause(0.01)
 
 def train_network(iterations, is_probing):
@@ -177,14 +176,9 @@ def when_green_flag_clicked():
 
 if __name__ == "__main__":
     try:
-        with open("data.txt", "r") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    data_points.append(float(line))
-        if not data_points:
-            print("Error: data.txt is empty")
-        else:
-            when_green_flag_clicked()
-    except FileNotFoundError:
-        print("Error: data.txt file not found in the directory.")
+        data_points = [float(x) for x in open("data.txt").read().split()]
+        if data_points: when_green_flag_clicked()
+    except Exception: print("Programme failed to run")
+
+
+
