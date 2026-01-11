@@ -8,6 +8,9 @@ This project implements a Long Short-Term Memory (LSTM) neural network from scra
 
 Preferred communication style: Simple, everyday language.
 
+## GitHub Integration
+- **Manual Setup**: Using `GITHUB_TOKEN` secret for repository operations instead of native Replit connector.
+
 ## System Architecture
 
 ### Core Design Pattern
